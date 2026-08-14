@@ -1,0 +1,25 @@
+# Keil C51 编译产物
+*.OBJ
+*.LST
+*.M51
+*.hex
+*.lnp
+*.plg
+*.bak
+*.crf
+*.d
+*.o
+*.uvopt
+*.uvoptx
+*.uvgui.*
+*.uvproj
+*.uvprojx
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 系统
+Thumbs.db
+.DS_Store
