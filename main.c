@@ -119,6 +119,7 @@ void track_run(void)
 
 /**
  * @brief 避障：根据左右红外传感器控制转向
+ * @note  正前方（可能左右都有）障碍时，先后退再右转，避免原地打转
  */
 void avoid_run(void)
 {
@@ -137,10 +138,15 @@ void avoid_run(void)
         motor_left(-AVOID_SPEED);
         motor_right(AVOID_SPEED);
         break;
-    case OBSTACLE_FRONT:                    /* 正前方有障碍，右转 */
+    case OBSTACLE_FRONT:                    /* 正前方（左右都有）障碍 */
     default:
+        /* 先后退脱离障碍区，再原地右转，避免左右都有障碍时原地打转 */
+        motor_left(-AVOID_SPEED);
+        motor_right(-AVOID_SPEED);
+        delay_ms(300);                      /* 后退约 300ms */
         motor_left(AVOID_SPEED);
         motor_right(-AVOID_SPEED);
+        delay_ms(300);                      /* 原地右转约 300ms */
         break;
     }
 }
