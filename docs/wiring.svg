@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 620" font-family="Segoe UI, 'Microsoft YaHei', Arial, sans-serif">
+  <rect width="860" height="620" fill="#ffffff"/>
+  <text x="430" y="42" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a202c">智能小车接线图</text>
+  <text x="430" y="66" text-anchor="middle" font-size="14" fill="#718096">STC89C52 + L298N + YL-70 循迹/避障传感器</text>
+
+  <!-- ============ STC89C52 主控 ============ -->
+  <rect x="30" y="100" width="240" height="480" rx="12" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="150" y="132" text-anchor="middle" font-size="19" font-weight="bold" fill="#2b6cb0">STC89C52</text>
+  <text x="150" y="154" text-anchor="middle" font-size="12" fill="#4a5568">51 单片机 · 12MHz 晶振</text>
+  <g font-size="14" fill="#2d3748">
+    <text x="50" y="190">P1.0 ─ IN1</text>
+    <text x="50" y="215">P1.1 ─ IN2</text>
+    <text x="50" y="240">P1.2 ─ IN3</text>
+    <text x="50" y="265">P1.3 ─ IN4</text>
+    <text x="50" y="300">P1.4 ─ ENA</text>
+    <text x="50" y="325">P1.5 ─ ENB</text>
+    <text x="50" y="362">P2.0~2.3</text>
+    <text x="50" y="400">P2.4 / P2.5</text>
+    <text x="50" y="438">P2.6 ─ 按键</text>
+    <text x="50" y="463">P2.7 ─ LED</text>
+    <text x="50" y="504" fill="#c53030">VCC 5V</text>
+    <text x="50" y="529" fill="#2d3748">GND</text>
+  </g>
+
+  <!-- ============ L298N 电机驱动 ============ -->
+  <rect x="600" y="100" width="240" height="210" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+  <text x="720" y="132" text-anchor="middle" font-size="18" font-weight="bold" fill="#2f855a">L298N 电机驱动</text>
+  <text x="720" y="154" text-anchor="middle" font-size="12" fill="#4a5568">双 H 桥</text>
+  <g font-size="14" fill="#2d3748">
+    <text x="620" y="192">IN1/IN2 ─ 左轮方向</text>
+    <text x="620" y="217">IN3/IN4 ─ 右轮方向</text>
+    <text x="620" y="242">ENA ─ 左轮 PWM</text>
+    <text x="620" y="267">ENB ─ 右轮 PWM</text>
+    <text x="620" y="300" fill="#718096" font-size="12">OUT1~4 → 直流电机 ×2</text>
+  </g>
+
+  <!-- ============ 传感器 ============ -->
+  <rect x="600" y="330" width="240" height="190" rx="12" fill="#fefcbf" stroke="#b7791f" stroke-width="2"/>
+  <text x="720" y="362" text-anchor="middle" font-size="16" font-weight="bold" fill="#b7791f">YL-70 传感器</text>
+  <g font-size="14" fill="#2d3748">
+    <text x="620" y="394">循迹 S1~S4</text>
+    <text x="620" y="419" fill="#718096" font-size="12">　（四路红外，检测黑线）</text>
+    <text x="620" y="452">避障 左 / 右</text>
+    <text x="620" y="477" fill="#718096" font-size="12">　（红外，检测障碍物）</text>
+  </g>
+
+  <!-- ============ 连线 ============ -->
+  <!-- 方向 IN1-IN4 -->
+  <path d="M 270 205 C 420 205, 420 165, 600 165" fill="none" stroke="#ecc94b" stroke-width="2"/>
+  <text x="435" y="160" text-anchor="middle" font-size="12" fill="#b7791f">IN1~IN4 方向</text>
+  <!-- PWM ENA/ENB -->
+  <path d="M 270 312 C 420 312, 420 250, 600 250" fill="none" stroke="#3182ce" stroke-width="2"/>
+  <text x="435" y="280" text-anchor="middle" font-size="12" fill="#3182ce">ENA/ENB 软件 PWM</text>
+  <!-- 循迹 -->
+  <path d="M 270 360 C 420 360, 420 405, 600 405" fill="none" stroke="#ecc94b" stroke-width="2"/>
+  <text x="435" y="385" text-anchor="middle" font-size="12" fill="#b7791f">循迹 S1~S4</text>
+  <!-- 避障 -->
+  <path d="M 270 398 C 420 398, 420 470, 600 470" fill="none" stroke="#ecc94b" stroke-width="2"/>
+  <text x="435" y="445" text-anchor="middle" font-size="12" fill="#b7791f">避障 左/右</text>
+
+  <text x="430" y="560" text-anchor="middle" font-size="12" fill="#a0aec0">注：电机由 L298N 的 12V 端子独立供电（电池组），单片机与驱动板共地</text>
+</svg>
